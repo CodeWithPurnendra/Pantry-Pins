@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Brand */
+  --color-tomato: #e8573a;
+  --color-tomato-dark: #c9442a;
+  --color-basil: #3f7d4e;
+  --color-turmeric: #f2b134;
+
+  /* Neutrals */
+  --color-cream: #fff8ef;
+  --color-white: #ffffff;
+  --color-oat: #f4ebdd;
+  --color-border: #e8dcc8;
+  --color-espresso: #2b2118;
+  --color-cocoa: #6b5b4b;
+  --color-muted: #a09080;
+
+  /* Status */
+  --color-success: #3f7d4e;
+  --color-success-bg: #e3f1e5;
+  --color-warning: #b7791f;
+  --color-warning-bg: #fdf1d4;
+  --color-error: #c0392b;
+  --color-error-bg: #fbe4e0;
+
+  /* Card Placeholders */
+  --color-peach: #fad4c0;
+  --color-mint: #cfe8d3;
+  --color-butter: #fbe7a8;
+  --color-berry: #e9c6d6;
+  --color-sky: #cfe3f0;
+  --color-sand: #ebddc3;
+}
+
+:root {
+  --background: #fff8ef;
+  --foreground: #2b2118;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+}
