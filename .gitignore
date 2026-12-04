@@ -17,6 +17,13 @@
 /.next/
 /out/
 
+# prisma / database
+/app/generated
+dev.db
+dev.db-journal
+*.db
+*.db-journal
+
 # production
 /build
 
@@ -39,3 +46,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI assistant files created by `prisma init`
+/.agents/
+/.claude/
+/.windsurf/
+skills-lock.json
