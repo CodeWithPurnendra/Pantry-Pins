@@ -106,7 +106,7 @@ PANTRY-PINS/
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/pantry-pins.git
+git clone https://github.com/CodeWithPurnendra/Pantry-Pins.git
 cd pantry-pins/pantry-pins
 ```
 
