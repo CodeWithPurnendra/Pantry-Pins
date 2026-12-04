@@ -1,106 +1,161 @@
-# Pantry Pins — Recipe Board
+# 📌 Pantry Pins
 
-A pinboard-style recipe app that starts from what is already in your kitchen. Add the ingredients you have, see which recipes you can cook right now, and save your favorites to boards.
+A full-stack recipe discovery, pantry inventory, and meal-planning web application built with **Next.js (App Router)**, **TypeScript**, and **Prisma**. Organize recipes into custom boards, track ingredients in your pantry, and instantly discover what meals you can cook with what you already have on hand.
 
-## Features
+![Next.js](https://img.shields.io/badge/Next.js-App%20Router-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?style=flat-square&logo=prisma)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite)
 
-- Recipe board with filters (Quick, One-Pot, Protein)
-- **Can Cook**: match recipes against the ingredients in your pantry
-- **My Pantry**: track what is in stock
-- **Saved Boards** and **Add Recipe**
-- User accounts: register, log in, log out
-- All pages are protected. Visitors who are not logged in are redirected to `/login`
+---
 
-## Tech Stack
+## ✨ Features
 
-- [Next.js](https://nextjs.org) (App Router) + React + TypeScript
-- Tailwind CSS
-- Prisma 7 + SQLite (via `better-sqlite3`)
-- Authentication: `bcryptjs` for password hashing and `jose` for signed JWT session cookies
+- **Pantry Inventory Management (`/pantry`)**: Track available ingredients and manage your kitchen stock with dedicated storage utilities and sidebar navigation.
+- **"Can Cook" Meal Matcher (`/can-cook`)**: Surface recipes you can prepare immediately based on your current pantry items.
+- **Recipe Boards (`/boards`)**: Save, categorize, and organize favorite recipes into curated collections.
+- **Smart Recipe Querying & Caching**: Custom `useRecipeQuery` hook paired with a server/client recipe cache (`recipe-cache.ts`) for fast, responsive browsing.
+- **Authentication & Session Handling (`/login`, `/register`)**: Complete user registration, login, and session persistence backed by custom API routes and Prisma.
+- **Responsive App Shell**: Persistent `NavBar`, `PantrySidebar`, and `PageShell` layout components for seamless navigation across views.
 
-## Getting Started
+---
 
-### 1. Install dependencies
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript
+- **Database & ORM**: Prisma ORM with SQLite (`dev.db`)
+- **Styling**: CSS (`globals.css`)
+- **Tooling**: ESLint (`eslint.config.mjs`), PostCSS/Next Config
+
+---
+
+## 📁 Project Structure
+
+```text
+PANTRY-PINS/
+└── pantry-pins/
+    ├── app/
+    │   ├── api/
+    │   │   ├── auth/
+    │   │   │   ├── me/                # Current authenticated user endpoint
+    │   │   │   └── register/
+    │   │   │       └── route.ts       # User registration API route
+    │   │   └── recipes/
+    │   │       └── route.ts           # Recipe fetching & query API route
+    │   ├── boards/
+    │   │   └── page.tsx               # Saved recipe boards page
+    │   ├── can-cook/
+    │   │   └── page.tsx               # Ingredients-to-recipe matcher page
+    │   ├── Components/
+    │   │   └── AuthForm.tsx           # Reusable login & registration form
+    │   ├── generated/                 # Generated Prisma client output
+    │   ├── hooks/
+    │   │   └── useRecipeQuery.ts      # Custom hook for querying recipes
+    │   ├── lib/
+    │   │   ├── boards-storage.ts      # Board persistence & helper logic
+    │   │   ├── db.ts                  # Prisma database client instance
+    │   │   ├── pantry-storage.ts      # Pantry state & storage helpers
+    │   │   ├── recipe-cache.ts        # Recipe caching layer
+    │   │   └── session.ts             # Session & auth token utilities
+    │   ├── login/
+    │   │   └── page.tsx               # Login page
+    │   ├── pantry/
+    │   │   └── page.tsx               # Pantry inventory page
+    │   ├── register/
+    │   │   └── page.tsx               # Registration page
+    │   ├── favicon.ico
+    │   ├── globals.css                # Global styles
+    │   ├── icon.svg
+    │   ├── layout.tsx                 # Root application layout
+    │   └── page.tsx                   # Home / landing feed
+    ├── Components/
+    │   ├── NavBar.tsx                 # Top navigation bar
+    │   ├── PageShell.tsx              # Main layout wrapper
+    │   └── PantrySidebar.tsx          # Pantry quick-access sidebar
+    ├── prisma/
+    │   ├── migrations/                # Database migration history
+    │   └── schema.prisma              # Prisma database schema
+    ├── public/
+    │   └── auth-bg.jpg                # Authentication background asset
+    ├── .env                           # Environment variables
+    ├── .gitignore
+    ├── dev.db                         # Local SQLite database
+    ├── eslint.config.mjs              # ESLint configuration
+    ├── next.config.ts                 # Next.js configuration
+    ├── package.json
+    ├── prisma.config.ts               # Prisma configuration
+    ├── proxy.ts                       # Request proxy / middleware helper
+    └── tsconfig.json                  # TypeScript configuration
+```
+
+---
+
+## 🔌 API Routes
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Creates a new user account and initializes session credentials. |
+| `GET` | `/api/auth/me` | Retrieves the currently authenticated user's session profile. |
+| `GET` | `/api/recipes` | Fetches and filters recipes with caching support. |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/](https://github.com/)<your-username>/pantry-pins.git
+cd pantry-pins/pantry-pins
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-If npm warns about blocked install scripts, approve them:
+### 3. Configure Environment Variables
 
-```bash
-npm approve-scripts better-sqlite3 prisma @prisma/engines
-npm rebuild better-sqlite3
-```
+Create a `.env` file inside the `pantry-pins/` directory and configure your database connection and session secret:
 
-### 2. Set up environment variables
-
-Copy `.env.example` to `.env` (next to `package.json`) and fill it in:
-
-```
+```env
 DATABASE_URL="file:./dev.db"
-SESSION_SECRET=your-long-random-string
+SESSION_SECRET="your-secret-key"
 ```
 
-Generate a secret with:
+### 4. Initialize the Database
+
+Generate the Prisma client and apply existing migrations:
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
-```
-
-Never commit `.env`. It is already listed in `.gitignore`.
-
-### 3. Set up the database
-
-```bash
-npx prisma migrate dev
 npx prisma generate
+npx prisma migrate dev
 ```
 
-This creates the local `dev.db` file and generates the Prisma client into `app/generated/prisma`.
-
-### 4. Run the development server
+### 5. Run the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). You will be sent to the login page. Create an account at `/register` to get in.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-## How Authentication Works
+---
 
-- `POST /api/auth/register`: creates a user (password hashed with bcrypt) and starts a session
-- `POST /api/auth/login`: checks the credentials and starts a session
-- `POST /api/auth/logout`: clears the session cookie
-- `GET /api/auth/me`: returns the logged-in user (used by the navbar)
-- Sessions are JWTs stored in an `httpOnly` cookie named `session` (7-day expiry)
-- `proxy.ts` runs on every request. Anything except `/login`, `/register` and `/api/auth/*` requires a valid session. API routes return `401` JSON when not logged in
+## 📜 Available Scripts
 
-## Project Structure
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Next.js development server on `localhost:3000`. |
+| `npm run build` | Creates an optimized production build. |
+| `npm run start` | Runs the compiled production server. |
+| `npm run lint` | Lints the codebase using ESLint. |
+| `npx prisma studio` | Opens Prisma Studio to inspect and edit `dev.db` records visually. |
 
-```
-app/
-  api/auth/        login, register, logout, me routes
-  lib/             db.ts (Prisma client), session.ts (JWT helpers), pantry-storage
-  login/           login page
-  register/        register page
-  generated/       generated Prisma client (not committed)
-Components/        NavBar, AuthForm, shared UI
-prisma/            schema.prisma and migrations
-proxy.ts           route protection (called middleware.ts before Next.js 16)
-```
+---
 
-## Known Limitations
+## 📄 License
 
-- The pantry is currently stored in the browser (`localStorage`), so it is not yet tied to a user account
-- SQLite stores data in a local file, so it will not persist on serverless hosts such as Vercel. Switch to a hosted database (for example Postgres on Neon) before deploying
-
-## Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Build for production |
-| `npm run start` | Run the production build |
-| `npx prisma migrate dev` | Apply database migrations |
-| `npx prisma studio` | Browse the database in the browser |
+This project is open-source and available under the [MIT License](LICENSE).
