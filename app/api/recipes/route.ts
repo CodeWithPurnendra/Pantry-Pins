@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
+import { unstable_rethrow } from "next/navigation";
 type MealFilterItem = {
   idMeal: string;
   strMeal: string;
@@ -192,6 +192,7 @@ export async function GET(request: NextRequest) {
       matchedAllSelected: exactMatches.length > 0,
     });
   } catch (error) {
+    unstable_rethrow(error)
     console.error("Error fetching dynamic recipes:", error);
     return NextResponse.json(
       { error: "Failed to fetch recipes from external API", recipes: [] },
